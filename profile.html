@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>annezazu &lsaquo; WordPress.org Profiles</title>
+<style>
+  :root {
+    --charcoal: #1e1e1e;
+    --charcoal-2: #2c3338;
+    --gray-1: #50575e;
+    --gray-2: #8c8f94;
+    --gray-3: #dcdcde;
+    --gray-4: #f0f0f1;
+    --gray-5: #f6f7f7;
+    --blue: #3858e9;
+    --blue-hover: #2e47bd;
+    --green: #00a32a;
+    --green-bg: #e2ffed;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--charcoal);
+    background: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { color: var(--blue-hover); }
+
+  /* Dark top nav */
+  .top-nav {
+    background: var(--charcoal);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    height: 56px;
+  }
+  .top-nav .wp-logo { font-size: 26px; margin-right: 24px; }
+  .top-nav .wp-logo::before { content: "\24C7"; }
+  .top-nav ul { list-style: none; display: flex; margin: 0; padding: 0; gap: 22px; flex: 1; }
+  .top-nav ul li { font-size: 14px; cursor: pointer; }
+  .top-nav ul li::after { content: " \25BE"; font-size: 10px; color: var(--gray-2); }
+  .top-nav ul li:first-child::after { content: ""; }
+  .top-nav .search { margin-right: 16px; cursor: pointer; opacity: 0.8; }
+  .top-nav .cta {
+    background: var(--blue); color: #fff; padding: 8px 14px; border-radius: 2px;
+    font-size: 13px; font-weight: 500; text-decoration: none;
+  }
+  .top-nav .cta:hover { background: var(--blue-hover); }
+
+  /* Sub nav */
+  .sub-nav {
+    background: var(--charcoal-2);
+    color: #dcdcde;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+  .sub-nav .right a { color: #dcdcde; margin-left: 16px; text-decoration: none; }
+  .sub-nav .right a:hover { color: #fff; }
+
+  /* Single centered column */
+  .container { max-width: 920px; margin: 0 auto; padding: 56px 24px 96px; }
+
+  /* Profile header: avatar left + name right */
+  .profile-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  .avatar-wrap { position: relative; width: 110px; height: 110px; flex-shrink: 0; }
+  .avatar {
+    width: 110px; height: 110px; border-radius: 50%;
+    background: #c5d7e8 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 110'><circle cx='55' cy='44' r='22' fill='%238a9aab'/><path d='M10 110c0-27 20-44 45-44s45 17 45 44' fill='%238a9aab'/></svg>") center/cover;
+    display: block;
+  }
+  /* LinkedIn-style #OPENTOWORK frame baked as an SVG overlay that can be
+     server-side composited onto the gravatar image so it shows up everywhere
+     the avatar is rendered across WordPress.org. */
+  .avatar-wrap.open-to-work::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 110'><defs><clipPath id='c'><circle cx='55' cy='55' r='55'/></clipPath></defs><circle cx='55' cy='55' r='52' fill='none' stroke='%2300a32a' stroke-width='6'/><g clip-path='url(%23c)'><rect x='0' y='82' width='110' height='18' fill='%2300a32a'/><text x='55' y='94.5' text-anchor='middle' fill='white' font-family='Inter,Helvetica,Arial,sans-serif' font-size='9' font-weight='800' letter-spacing='0.5'>%23OPENTOWORK</text></g></svg>");
+    background-size: 100% 100%;
+    pointer-events: none;
+  }
+
+  .profile-name h1 {
+    margin: 0 0 2px;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+  .profile-name .handle { font-size: 15px; color: var(--gray-1); }
+  .profile-name .handle a { color: var(--blue); text-decoration: underline; }
+
+  /* Bio */
+  .bio { margin: 0 0 28px; font-size: 16px; }
+
+  /* Meta list — labels bold inline */
+  .meta { margin: 0 0 32px; padding: 0; list-style: none; font-size: 15px; }
+  .meta li { padding: 4px 0; }
+  .meta li strong { font-weight: 700; }
+  .meta .sponsored { line-height: 1.6; }
+
+  /* Jobs block */
+  .jobs-block { margin: 0 0 32px; padding: 16px 0; border-top: 1px solid var(--gray-4); border-bottom: 1px solid var(--gray-4); }
+  .open-status {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; background: var(--green-bg); border-radius: 20px;
+    font-size: 14px; margin-bottom: 14px;
+  }
+  .open-status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  .open-status.off { background: var(--gray-5); color: var(--gray-1); }
+  .open-status.off .dot { background: var(--gray-2); }
+
+  .prior-jobs-list { margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .prior-jobs-list li { padding: 4px 0; }
+  .prior-jobs-list .role { font-weight: 700; }
+  .prior-jobs-list .dates { color: var(--gray-1); }
+
+  /* Badges — simple text pills in a list */
+  .badges { margin-bottom: 40px; }
+  .badges h3 { font-size: 15px; font-weight: 700; margin: 0 0 12px; }
+  .badge-list { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge-list li {
+    font-size: 13px;
+    padding: 4px 12px;
+    background: var(--gray-5);
+    border: 1px solid var(--gray-3);
+    border-radius: 16px;
+    color: var(--charcoal);
+  }
+
+  /* Two-column tabs layout: vertical tabs left, content right */
+  .streams {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .tabs {
+    display: flex; flex-direction: column;
+    border-right: 1px solid var(--gray-3);
+    padding-right: 0;
+    position: sticky; top: 24px;
+  }
+  .tab {
+    padding: 10px 16px 10px 0;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--gray-1);
+    border: none;
+    background: transparent;
+    border-right: 2px solid transparent;
+    margin-right: -1px;
+    font-family: inherit;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tab:hover { color: var(--charcoal); }
+  .tab.active { color: var(--charcoal); border-right-color: var(--blue); font-weight: 600; }
+  .tab .count { color: var(--gray-2); font-weight: 400; font-size: 13px; }
+
+  .panels { min-width: 0; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  @media (max-width: 720px) {
+    .streams { grid-template-columns: 1fr; gap: 16px; }
+    .tabs { flex-direction: row; flex-wrap: wrap; border-right: none; border-bottom: 1px solid var(--gray-3); position: static; }
+    .tab { padding: 10px 16px; border-right: none; border-bottom: 2px solid transparent; margin-right: 0; margin-bottom: -1px; }
+    .tab.active { border-right-color: transparent; border-bottom-color: var(--blue); }
+  }
+
+  /* Activity items — plain text, no icons */
+  .activity-item { padding: 12px 0; border-bottom: 1px solid var(--gray-4); font-size: 15px; }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-item .when { color: var(--gray-1); font-size: 14px; }
+  .activity-item .what { margin-top: 2px; }
+
+  /* Key Achievements — similar plain style */
+  .achievement { padding: 14px 0; border-bottom: 1px solid var(--gray-4); font-size: 15px; }
+  .achievement:last-child { border-bottom: none; }
+  .achievement .date { color: var(--gray-1); font-size: 14px; margin-bottom: 2px; }
+  .achievement .title { font-weight: 700; margin-bottom: 4px; }
+  .achievement .desc { color: var(--charcoal); }
+
+  /* Demo toggle */
+  .demo-controls {
+    background: #fff8e5; border: 1px solid #f0c33c;
+    padding: 10px 14px; border-radius: 4px; margin-bottom: 24px;
+    font-size: 13px; display: flex; align-items: center; gap: 12px;
+  }
+  .demo-controls label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="wp-logo" aria-label="WordPress"></div>
+  <ul>
+    <li>News</li><li>Showcase</li><li>Hosting</li><li>Extend</li>
+    <li>Learn</li><li>Community</li><li>About</li>
+  </ul>
+  <div class="search">&#128269;</div>
+  <a class="cta" href="#">Get WordPress</a>
+</nav>
+
+<div class="sub-nav">
+  <div class="left">Profiles</div>
+  <div class="right">
+    <a href="#">Register</a>
+    <a href="#">Log In</a>
+  </div>
+</div>
+
+<main class="container">
+
+  <section class="profile-row">
+    <div class="avatar-wrap" id="avatar-wrap">
+      <div class="avatar"></div>
+    </div>
+    <div class="profile-name">
+      <h1>annezazu</h1>
+      <div class="handle">@annezazu on <a href="#">WordPress.org</a> and <a href="#">Slack</a></div>
+    </div>
+  </section>
+
+  <p class="bio">Nomad, photographer, and WordPress contributor. Focused on the editor, developer experience, and growing the contributor community.</p>
+
+  <ul class="meta">
+    <li class="sponsored">
+      <strong>Contributions Sponsored:</strong>
+      <a href="#">Automattic</a> sponsors <strong>20 hours a week</strong> to the
+      <a href="#">Core</a> and <a href="#">Test</a> teams.
+    </li>
+    <li><strong>Member Since:</strong> April 16th, 2014</li>
+    <li><strong>Website:</strong> <a href="#">nomad.blog</a></li>
+    <li><strong>GitHub:</strong> <a href="#">annezazu</a></li>
+    <li><strong>Job Title:</strong> Architecture Wrangler</li>
+    <li><strong>Employer:</strong> Automattic</li>
+  </ul>
+
+  <section class="jobs-block">
+    <div class="open-status" id="open-status">
+      <span class="dot"></span>
+      <span id="open-text"><strong>Open to job opportunities</strong> &middot; <a href="#">Get in touch</a></span>
+    </div>
+    <ul class="prior-jobs-list">
+      <li><strong>Prior Jobs:</strong></li>
+      <li><span class="role">Developer Advocate</span>, Automattic <span class="dates">(2018 &ndash; 2020)</span></li>
+      <li><span class="role">Community Manager</span>, WordPress.com <span class="dates">(2014 &ndash; 2018)</span></li>
+    </ul>
+  </section>
+
+  <section class="badges">
+    <h3>Badges</h3>
+    <ul class="badge-list">
+      <li>Community Contributor</li>
+      <li>Core Contributor</li>
+      <li>Core Team</li>
+      <li>Credits Graduate</li>
+      <li>Documentation Contributor</li>
+      <li>Meta Contributor</li>
+      <li>Photo Contributor</li>
+      <li>Plugin Developer</li>
+      <li>Test Contributor</li>
+      <li>Test Team</li>
+      <li>WordCamp Speaker</li>
+    </ul>
+  </section>
+
+  <div class="demo-controls">
+    <strong>Demo:</strong>
+    <label><input type="checkbox" id="demo-open" checked> &ldquo;Open to work&rdquo; state</label>
+    <span style="color:var(--gray-1);">(simulates the setting from the edit page)</span>
+  </div>
+
+  <div class="streams">
+  <nav class="tabs">
+    <button class="tab active" data-tab="achievements">Key Achievements</button>
+    <button class="tab" data-tab="activity">Activity</button>
+    <button class="tab" data-tab="plugins">Plugins</button>
+    <button class="tab" data-tab="photos">Photos</button>
+    <button class="tab" data-tab="courses">Courses</button>
+  </nav>
+
+  <div class="panels">
+  <section class="panel active" id="panel-achievements">
+    <div class="achievement">
+      <div class="date">November 2023</div>
+      <div class="title">Release Coordinator, WordPress 6.4</div>
+      <div class="desc">Coordinated the WordPress 6.4 release, shipping on schedule with contributions from 600+ people across the community.</div>
+    </div>
+    <div class="achievement">
+      <div class="date">2023</div>
+      <div class="title">Site Editor onboarding redesign</div>
+      <div class="desc">Led a cross-team effort to rethink the Site Editor&rsquo;s first-run experience, reducing first-edit time by 40%.</div>
+    </div>
+    <div class="achievement">
+      <div class="date">2022</div>
+      <div class="title">Block Theme Handbook</div>
+      <div class="desc">Authored the canonical reference for block theme authors, now one of the most-visited pages on developer.wordpress.org.</div>
+    </div>
+    <div class="achievement">
+      <div class="date">2019 &ndash; 2025</div>
+      <div class="title">WordCamp Speaker &mdash; US, Europe, Asia</div>
+      <div class="desc">Delivered talks at flagship WordCamps on block theming, the Site Editor, and release processes.</div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-activity">
+    <div class="activity-item">
+      <div class="when">2 days ago</div>
+      <div class="what">Wrote a comment on a <a href="#">Core ticket</a></div>
+    </div>
+    <div class="activity-item">
+      <div class="when">5 days ago</div>
+      <div class="what">Published a post on <a href="#">Make WordPress Core</a></div>
+    </div>
+    <div class="activity-item">
+      <div class="when">2 weeks ago</div>
+      <div class="what">Opened a PR on <a href="#">GitHub</a></div>
+    </div>
+    <div class="activity-item">
+      <div class="when">2 months ago</div>
+      <div class="what">Completed a course on <a href="#">learn.wordpress.org</a></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-plugins">
+    <p>Jetpack &mdash; <strong>3+ million</strong> active installs</p>
+  </section>
+  <section class="panel" id="panel-photos">
+    <p>110 photos contributed to the WordPress Photo Directory.</p>
+  </section>
+  <section class="panel" id="panel-courses">
+    <p>6 completed courses on learn.wordpress.org.</p>
+  </section>
+  </div>
+  </div>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('panel-' + t.dataset.tab).classList.add('active');
+  }));
+
+  const demo = document.getElementById('demo-open');
+  const wrap = document.getElementById('avatar-wrap');
+  const status = document.getElementById('open-status');
+  const text = document.getElementById('open-text');
+  function apply() {
+    wrap.classList.toggle('open-to-work', demo.checked);
+    status.classList.toggle('off', !demo.checked);
+    text.innerHTML = demo.checked
+      ? '<strong>Open to job opportunities</strong> &middot; <a href="#">Get in touch</a>'
+      : '<strong>Not currently looking for work</strong>';
+  }
+  demo.addEventListener('change', apply);
+  apply();
+</script>
+
+</body>
+</html>
